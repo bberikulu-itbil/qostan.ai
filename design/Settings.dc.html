@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Баптаулар мен жад</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#1F4FD1}a:hover{color:#163A9C}button{cursor:pointer}</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:100vh;background:#F4F6FA;color:#13203A;font-family:Inter,sans-serif">
+<div style="flex:1 0 248px;max-width:100%;display:flex;flex-direction:column;background:#F7F8FC;border-right:1px solid #E5E9F2"><dc-import name="Nav" who="teacher" active="Settings" hint-size="100%,1260px"></dc-import></div>
+<main style="flex:999 1 560px;min-width:0;padding:32px;display:flex;flex-direction:column;gap:16px;font-size:14px;line-height:1.5">
+<h1 style="margin:0;font:700 28px Montserrat,sans-serif">Баптаулар мен жад</h1>
+<section style="padding:20px;border:1px solid #DCE2EE;border-radius:16px;background:#FFFFFF;display:flex;flex-direction:column;gap:10px">
+<h2 style="display:flex;gap:10px;align-items:center;margin:0;font:700 17px Montserrat,sans-serif"><dc-import name="Icon" kind="user" size="20" hint-size="20px,20px"></dc-import>Жеке нұсқау</h2>
+<label for="about">Qostan.ai сіз туралы нені білсін және қалай жауап берсін?</label>
+<textarea id="about" rows="3" placeholder="Мысалы: қазақша, қысқа, қиын терминді түсіндіріп жаз" style="padding:12px;border:1px solid #8793AD;border-radius:10px;font:inherit"></textarea>
+</section>
+<section style="padding:20px;border:1px solid #DCE2EE;border-radius:16px;background:#FFFFFF;display:flex;flex-direction:column;gap:8px">
+<h2 style="display:flex;gap:10px;align-items:center;margin:0;font:700 17px Montserrat,sans-serif"><dc-import name="Icon" kind="bulb" size="20" hint-size="20px,20px"></dc-import>Жад</h2>
+<label style="display:flex;align-items:center;gap:10px;min-height:44px"><input type="checkbox" checked="{{ memOn }}" onChange="{{ toggleMem }}" style="width:20px;height:20px">Чаттардан есте сақтау</label>
+<sc-for list="{{ memories }}" as="m" hint-placeholder-count="3"><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;border-bottom:1px solid #E6EAF3;padding:4px 0"><span>{{ m.text }} <span style="color:#4A5876">· {{ m.src }}</span></span><button type="button" onClick="{{ m.remove }}" style="display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid #8793AD;border-radius:10px;background:#FFFFFF;color:#13203A;font:600 12px Inter,sans-serif"><dc-import name="Icon" kind="trash" size="15" hint-size="15px,15px"></dc-import>Ұмыту</button></div></sc-for>
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><div style="color:#4A5876">Жадта ештеңе жоқ.</div></sc-if>
+</section>
+<section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
+<div style="padding:20px;border:1px solid #DCE2EE;border-radius:16px;background:#FFFFFF;display:flex;flex-direction:column;gap:10px">
+<h2 style="display:flex;gap:10px;align-items:center;margin:0;font:700 17px Montserrat,sans-serif"><dc-import name="Icon" kind="eye" size="20" hint-size="20px,20px"></dc-import>Көрініс және дауыс</h2>
+<label style="display:flex;flex-direction:column;gap:4px">Интерфейс тілі<select style="min-height:44px;border:1px solid #8793AD;border-radius:10px;font:inherit"><option>Қазақша</option><option>Русский</option><option>English</option><option>Türkçe</option></select></label>
+<label style="display:flex;flex-direction:column;gap:4px">Тақырып<select style="min-height:44px;border:1px solid #8793AD;border-radius:10px;font:inherit"><option>Жүйе бойынша</option><option>Жарық</option><option>Қараңғы</option></select></label>
+<label style="display:flex;flex-direction:column;gap:4px">Дауыстап оқу жылдамдығы<input type="range" min="50" max="200" value="100" style="min-height:44px"></label>
+</div>
+<div style="padding:20px;border:1px solid #DCE2EE;border-radius:16px;background:#FFFFFF;display:flex;flex-direction:column;gap:6px">
+<h2 style="display:flex;gap:10px;align-items:center;margin:0;font:700 17px Montserrat,sans-serif"><dc-import name="Icon" kind="plug" size="20" hint-size="20px,20px"></dc-import>Қосылымдар</h2>
+<label style="display:flex;align-items:center;gap:10px;min-height:44px"><input type="checkbox" checked style="width:20px;height:20px">Мектеп білім қоры</label>
+<label style="display:flex;align-items:center;gap:10px;min-height:44px"><input type="checkbox" style="width:20px;height:20px">Интернеттен іздеу</label>
+<label style="display:flex;align-items:center;gap:10px;min-height:44px"><input type="checkbox" style="width:20px;height:20px">Google Drive</label>
+<div style="padding:10px 12px;border-radius:10px;background:#FFF2DB;color:#6B3A00;font-size:13px">Сыртқы қосылым деректі мектеп желісінен шығарады. Әкімші рұқсаты керек.</div>
+</div>
+</section>
+<section style="padding:20px;border:1px solid #DCE2EE;border-radius:16px;background:#FFFFFF;display:flex;flex-direction:column;gap:10px">
+<h2 style="display:flex;gap:10px;align-items:center;margin:0;font:700 17px Montserrat,sans-serif"><dc-import name="Icon" kind="shield" size="20" hint-size="20px,20px"></dc-import>Дерек және құпиялылық</h2>
+<div>Чаттарды кім көре алады: [мектеп ережесі]. Оқушыға бұл алғашқы кіргенде көрсетіледі.</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<button type="button" style="display:flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border:1px solid #8793AD;border-radius:10px;background:#FFFFFF;color:#13203A;font:600 13px Inter,sans-serif"><dc-import name="Icon" kind="download" size="16" hint-size="16px,16px"></dc-import>Деректерімді жүктеу</button>
+<button type="button" style="display:flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border:1px solid #8793AD;border-radius:10px;background:#FFFFFF;color:#13203A;font:600 13px Inter,sans-serif"><dc-import name="Icon" kind="share" size="16" hint-size="16px,16px"></dc-import>Бөлісілген сілтемелер</button>
+<button type="button" onClick="{{ wipe }}" style="display:flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border:1px solid #9B1C1C;border-radius:10px;background:#FFFFFF;color:#9B1C1C;font:600 13px Inter,sans-serif"><dc-import name="Icon" kind="trash" size="16" hint-size="16px,16px"></dc-import>{{ wipeLabel }}</button>
+</div>
+</section>
+<section style="padding:20px;border:1px solid #DCE2EE;border-radius:16px;background:#FFFFFF">
+<h2 style="display:flex;gap:10px;align-items:center;margin:0 0 8px;font:700 17px Montserrat,sans-serif"><dc-import name="Icon" kind="keyboard" size="20" hint-size="20px,20px"></dc-import>Пернетақта</h2>
+<div>Ctrl+K — чат іздеу · Ctrl+Shift+O — жаңа чат · Enter — жіберу · Shift+Enter — жаңа жол</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1260}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = Object.assign({ memOn: true, gone: {}, confirm: false }, this.state || {});
+const all = [['Информатика пәнінен сабақ береді', 'чаттан'], ['Жауапты қазақша алғанды қалайды', 'нұсқаудан'], ['Мысалдар Python-да болсын', 'жобадан']];
+const memories = all.map(([text, src], i) => ({ text, src, i, remove: () => this.setState({ gone: Object.assign({}, s.gone, { [i]: true }) }) })).filter((m) => !s.gone[m.i]);
+return {
+memOn: s.memOn, toggleMem: () => this.setState({ memOn: !s.memOn }),
+memories, empty: memories.length === 0,
+wipeLabel: s.confirm ? 'Растаңыз: чаттар біржола өшеді' : 'Барлық чатты өшіру',
+wipe: () => this.setState({ confirm: !s.confirm })
+};
+}
+}
+</script>
+</body>
+</html>

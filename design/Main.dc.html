@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Басты бет</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#1F4FD1}a:hover{color:#163A9C}button{cursor:pointer}</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:100vh;background:#FFFFFF;color:#13203A;font-family:Inter,sans-serif">
+<div style="flex:1 0 248px;max-width:100%;display:flex;flex-direction:column;background:#F7F8FC;border-right:1px solid #E5E9F2"><dc-import name="Nav" who="teacher" active="Main" hint-size="100%,900px"></dc-import></div>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<header style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 24px;border-bottom:1px solid #E5E9F2">
+<h1 style="margin:0;font-size:16px">Басты бет</h1>
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+<input aria-label="Іздеу" placeholder="Іздеу…  Ctrl K" style="width:200px;min-height:44px;padding:0 12px;border:1px solid #8793AD;border-radius:10px;background:#F7F8FC;font:13px Inter,sans-serif">
+<span style="padding:8px 12px;border-radius:999px;background:#E3F4E8;color:#14592D;font-size:12px;font-weight:600">● qwen3.5:9b</span>
+<button type="button" aria-label="Хабарламалар" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid #D5DCEB;border-radius:10px;background:#FFFFFF;color:#13203A"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"></path></svg></button>
+</div>
+</header>
+<div style="width:100%;max-width:688px;align-self:center;box-sizing:border-box;padding:44px 24px 32px;display:flex;flex-direction:column;gap:20px">
+<a href="Agents.dc.html" style="align-self:center;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid #C5D4FB;border-radius:999px;font-size:12px;font-weight:600;text-decoration:none"><dc-import name="Mascot" kind="teacher" size="26" hint-size="26px,26px"></dc-import>QOSTAN АГЕНТТЕРІ · 4</a>
+<h2 style="margin:0;text-align:center;font:700 40px/1.25 Montserrat,sans-serif">Бүгін не<br><span style="color:#1F4FD1">дайындаймыз?</span></h2>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;font-size:12px;font-weight:600"><span style="display:flex;align-items:center;gap:7px;padding:9px 14px;border:1px solid #DCE2EE;border-radius:999px"><dc-import name="Icon" kind="list" size="16" hint-size="16px,16px"></dc-import>Жоспарлайды</span><span aria-hidden="true" style="color:#4A5876">→</span><span style="display:flex;align-items:center;gap:7px;padding:9px 14px;border:1px solid #DCE2EE;border-radius:999px"><dc-import name="Icon" kind="edit" size="16" hint-size="16px,16px"></dc-import>Жобасын жазады</span><span aria-hidden="true" style="color:#4A5876">→</span><span style="display:flex;align-items:center;gap:7px;padding:9px 14px;border:1px solid #DCE2EE;border-radius:999px"><dc-import name="Icon" kind="check" size="16" hint-size="16px,16px"></dc-import>Сіз тексересіз</span></div>
+<div style="border:1px solid #D5DCEB;border-radius:18px;padding:12px;box-shadow:0 10px 30px rgba(19,32,58,0.07);display:flex;flex-direction:column;gap:10px">
+<textarea aria-label="Тапсырма" rows="3" placeholder="Мысалы: 8-сыныпқа циклдер бойынша 5 тапсырма…" value="{{ draft }}" onChange="{{ type }}" style="border:0;resize:none;padding:6px;font:15px Inter,sans-serif;color:#13203A"></textarea>
+<sc-if value="{{ open }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ skills }}" as="k" hint-placeholder-count="4"><button type="button" onClick="{{ k.toggle }}" aria-pressed="{{ k.on }}" style="min-height:44px;padding:0 12px;border:1px solid #1F4FD1;border-radius:999px;background:{{ k.bg }};color:{{ k.fg }};font:600 12px Inter,sans-serif">{{ k.label }}</button></sc-for><a href="Skills.dc.html" style="display:flex;align-items:center;min-height:44px;font-size:12px">Барлық дағды</a></div></sc-if>
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+<label style="display:flex;align-items:center;gap:7px;min-height:44px;padding:0 12px;border:1px solid #D5DCEB;border-radius:10px;background:#F7F8FC;font-size:12px;font-weight:600"><dc-import name="Icon" kind="clip" size="16" hint-size="16px,16px"></dc-import>Файл<input type="file" multiple style="position:absolute;opacity:0;width:1px;height:1px"></label>
+<button type="button" onClick="{{ toggle }}" aria-expanded="{{ open }}" style="display:flex;align-items:center;gap:7px;min-height:44px;padding:0 12px;border:1px solid #D5DCEB;border-radius:10px;background:#F7F8FC;color:#13203A;font:600 12px Inter,sans-serif"><dc-import name="Icon" kind="skills" size="16" hint-size="16px,16px"></dc-import>Дағдылар · {{ count }}</button>
+<div style="flex:1"></div>
+<select aria-label="Агент" style="min-height:44px;padding:0 8px;border:1px solid #8793AD;border-radius:10px;background:#FFFFFF;font:600 12px Inter,sans-serif"><option>Мұғалім көмекшісі</option><option>Сынып жетекшісі</option><option>Олимпиада</option><option>Агентсіз чат</option></select>
+<a href="Chat.dc.html" style="display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;background:#1F4FD1;color:#FFFFFF;font-size:13px;font-weight:600;text-decoration:none">Іске қосу<dc-import name="Icon" kind="next" size="16" hint-size="16px,16px"></dc-import></a>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;padding-top:8px">
+<sc-for list="{{ ideas }}" as="i" hint-placeholder-count="4"><button type="button" onClick="{{ i.use }}" style="display:flex;gap:12px;align-items:center;min-height:84px;padding:14px;border:1px solid #DCE2EE;border-radius:14px;background:#FFFFFF;color:#13203A;text-align:left;font:12px/1.45 Inter,sans-serif"><dc-import name="Mascot" kind="{{ i.kind }}" size="44" hint-size="44px,44px"></dc-import><span><strong style="display:block;font-size:14px;padding-bottom:3px">{{ i.title }}</strong><span style="color:#4A5876">{{ i.about }}</span></span></button></sc-for>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = Object.assign({ draft: '', open: false, on: { 'ҚМЖ құрастыру': true, 'Тест жасау': true } }, this.state || {});
+const skills = ['ҚМЖ құрастыру', 'Тест жасау', 'Дескриптор жазу', 'Кодты тексеру'].map((label) => ({ label, on: !!s.on[label], bg: s.on[label] ? '#1F4FD1' : '#FFFFFF', fg: s.on[label] ? '#FFFFFF' : '#1F4FD1', toggle: () => this.setState({ on: Object.assign({}, s.on, { [label]: !s.on[label] }) }) }));
+const ideas = [
+['teacher', 'ҚМЖ құру', 'Мақсат, кезеңдер, бағалау критерийі', '7-сыныпқа алгоритм тақырыбынан ҚМЖ жаса'],
+['tutor', 'Тақырыпты түсіндіру', 'Қарапайым тілмен, мысалмен', 'Рекурсияны 9-сыныпқа қарапайым түсіндір'],
+['olymp', 'Олимпиада есебі', 'Деңгейге сай есеп пен бағыт', 'Графтардан орташа деңгейлі есеп бер'],
+['class', 'Ата-анаға хат', 'Сыпайы, қысқа, түсінікті', 'Ата-аналар жиналысына шақыру жаз']
+].map(([kind, title, about, prompt]) => ({ kind, title, about, use: () => this.setState({ draft: prompt }) }));
+return { skills, ideas, draft: s.draft, open: s.open, count: Object.values(s.on).filter(Boolean).length, type: (e) => this.setState({ draft: e.target.value }), toggle: () => this.setState({ open: !s.open }) };
+}
+}
+</script>
+</body>
+</html>

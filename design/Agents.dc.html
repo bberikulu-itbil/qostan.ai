@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Агенттер</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#1F4FD1}a:hover{color:#163A9C}button{cursor:pointer}</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:100vh;background:#F6F8FC;color:#13203A;font-family:Inter,sans-serif">
+<div style="flex:1 0 248px;max-width:100%;display:flex;flex-direction:column;background:#F7F8FC;border-right:1px solid #E5E9F2"><dc-import name="Nav" who="teacher" active="Agents" hint-size="100%,1040px"></dc-import></div>
+<main style="flex:999 1 560px;min-width:0;padding:28px;display:flex;flex-direction:column;gap:20px">
+<header style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center">
+<div><h1 style="margin:0;font:700 28px Montserrat,sans-serif">Агенттер</h1><p style="margin:6px 0 0;color:#4A5876">Әр агенттің өз мінезі, нұсқауы және дағдылары бар</p></div>
+<a href="Admin.dc.html" style="display:flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;background:#0C1322;color:#FFFFFF;font-size:14px;font-weight:600;text-decoration:none"><dc-import name="Icon" kind="plus" hint-size="18px,18px"></dc-import>Жаңа агент</a>
+</header>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3"><button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="min-height:44px;padding:0 16px;border:1px solid #8793AD;border-radius:999px;background:{{ t.bg }};color:{{ t.fg }};font:600 13px Inter,sans-serif">{{ t.label }}</button></sc-for></div>
+<section style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px">
+<sc-for list="{{ cards }}" as="a" hint-placeholder-count="4"><article style="padding:10px;border:2px solid {{ a.border }};border-radius:26px;background:#FFFFFF;box-shadow:0 14px 30px rgba(19,32,58,0.08);display:flex;flex-direction:column;gap:10px">
+<div style="position:relative;height:290px;overflow:hidden;border-radius:18px;background:radial-gradient(circle at 25% 15%,#FFFFFF,{{ a.tint }} 75%)">
+<span style="position:absolute;left:10px;top:14px;padding:6px 10px;border-radius:999px;background:#FFFFFF;font-size:11px;font-weight:600">● Дайын</span>
+<button type="button" onClick="{{ a.pick }}" aria-label="{{ a.settings }}" style="position:absolute;right:8px;top:6px;width:44px;height:44px;border:0;border-radius:12px;background:#FFFFFF;color:#13203A;font:700 16px Inter,sans-serif">···</button>
+<span style="position:absolute;left:10px;top:58px;display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:10px;background:rgba(255,255,255,0.85);font-size:11px;font-weight:600"><dc-import name="Icon" kind="{{ a.firstIcon }}" size="14" hint-size="14px,14px"></dc-import>{{ a.first }}</span>
+<div style="position:absolute;left:0;right:0;top:92px;display:flex;justify-content:center"><dc-import name="Mascot" kind="{{ a.kind }}" size="140" hint-size="140px,140px"></dc-import></div>
+<span style="position:absolute;left:10px;bottom:34px;display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:10px;background:rgba(255,255,255,0.85);font-size:11px;font-weight:600"><dc-import name="Icon" kind="{{ a.secondIcon }}" size="14" hint-size="14px,14px"></dc-import>{{ a.second }}</span>
+<span style="position:absolute;right:10px;bottom:6px;font:600 18px Caveat,cursive;color:{{ a.ink }};transform:rotate(-5deg)">{{ a.note }}</span>
+</div>
+<div style="padding:0 6px"><h2 style="margin:0;font:700 16px Montserrat,sans-serif">{{ a.name }}</h2><p style="margin:5px 0 0;min-height:34px;font-size:12px;line-height:1.4;color:#4A5876">{{ a.about }}</p></div>
+<a href="{{ a.href }}" style="display:flex;justify-content:center;align-items:center;gap:8px;min-height:46px;border-radius:999px;background:#0C1322;color:#FFFFFF;font-size:13px;font-weight:600;text-decoration:none"><dc-import name="Icon" kind="chat" size="16" hint-size="16px,16px"></dc-import>Бастау</a>
+</article></sc-for>
+</section>
+<section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;padding:20px;border:1px solid #DCE2EE;border-radius:20px;background:#FFFFFF">
+<div><h2 style="margin:0 0 10px;font:700 17px Montserrat,sans-serif">{{ sel.name }}: дағдылары</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:4px 12px"><sc-for list="{{ checks }}" as="c" hint-placeholder-count="8"><label style="display:flex;gap:10px;align-items:center;min-height:44px;font-size:14px"><input type="checkbox" checked="{{ c.on }}" onChange="{{ c.toggle }}" style="width:20px;height:20px;flex:none">{{ c.label }}</label></sc-for></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:14px"><label style="display:flex;flex-direction:column;gap:6px;font-weight:600">Агент нұсқауы<textarea rows="5" value="{{ sel.rule }}" onChange="{{ edit }}" style="padding:12px;border:1px solid #8793AD;border-radius:10px;font:400 14px/1.5 Inter,sans-serif"></textarea></label><div style="color:#4A5876">Модель: qwen3.5:9b</div><a href="Skills.dc.html" style="display:flex;align-items:center;min-height:44px">Дағдыларды басқару</a></div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1040}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = Object.assign({ tab: 'Барлығы', sel: 0, on: {}, rules: {} }, this.state || {});
+const data = [
+{ kind: 'teacher', name: 'Мұғалім көмекшісі', about: 'ҚМЖ, тест, дескриптор дайындайды', href: 'Teacher.dc.html', tint: '#DCE8FF', ink: '#163A9C', note: 'уақытың үнемді', who: ['Мұғалімге'], skills: ['ҚМЖ құрастыру', 'Тест жасау', 'Дескриптор жазу'], rule: 'ҚМЖ мен тапсырманы жоба ретінде ұсын. Соңғы шешімді мұғалім қабылдайды.' },
+{ kind: 'tutor', name: 'Репетитор', about: 'Дайын жауап бермей, қадамдап үйретеді', href: 'Tutor.dc.html', tint: '#D8F3E7', ink: '#0B6B5C', note: 'өзің таба аласың', who: ['Оқушыға'], skills: ['Қадамдап түсіндіру', 'Кодты тексеру'], rule: 'Бірден жауап берме. Бағыттаушы сұрақ қой.' },
+{ kind: 'olymp', name: 'Олимпиада', about: 'Есеп таңдап, шешіміңді талдайды', href: 'Olymp.dc.html', tint: '#FFEBC9', ink: '#8A3F03', note: 'тағы бір есеп', who: ['Мұғалімге', 'Оқушыға'], skills: ['Есеп таңдау', 'Кодты тексеру'], rule: 'Алдымен идеяны сұра, кеңесті біртіндеп аш.' },
+{ kind: 'class', name: 'Сынып жетекшісі', about: 'Хат, хабарландыру, іс-шара жоспары', href: 'ClassTutor.dc.html', tint: '#ECDFFF', ink: '#5B2590', note: 'бәрі хабардар', who: ['Мұғалімге'], skills: ['Ата-анаға хат', 'Іс-шара жоспары'], rule: 'Ресми әрі жылы жаз. Оқушының жеке дерегін сұрама.' }
+];
+const list = ['ҚМЖ құрастыру', 'Тест жасау', 'Дескриптор жазу', 'Қадамдап түсіндіру', 'Кодты тексеру', 'Есеп таңдау', 'Ата-анаға хат', 'Іс-шара жоспары'];
+const has = (i, k) => s.on[i + k] ?? data[i].skills.includes(k);
+const icon = { 'ҚМЖ құрастыру': 'doc', 'Тест жасау': 'check', 'Дескриптор жазу': 'list', 'Қадамдап түсіндіру': 'steps', 'Кодты тексеру': 'code', 'Есеп таңдау': 'target', 'Ата-анаға хат': 'mail', 'Іс-шара жоспары': 'calendar' };
+const cards = data.map((d, i) => Object.assign({}, d, { i, first: d.skills[0], second: d.skills[1], firstIcon: icon[d.skills[0]], secondIcon: icon[d.skills[1]],settings: d.name + ' баптауы', border: i === s.sel ? '#1F4FD1' : '#FFFFFF', pick: () => this.setState({ sel: i }) })).filter((d) => s.tab === 'Барлығы' || d.who.includes(s.tab));
+return {
+cards,
+tabs: ['Барлығы', 'Мұғалімге', 'Оқушыға'].map((label) => ({ label, on: s.tab === label, bg: s.tab === label ? '#0C1322' : '#FFFFFF', fg: s.tab === label ? '#FFFFFF' : '#13203A', pick: () => this.setState({ tab: label }) })),
+sel: { name: data[s.sel].name, rule: s.rules[s.sel] ?? data[s.sel].rule },
+checks: list.map((label) => ({ label, on: has(s.sel, label), toggle: () => this.setState({ on: Object.assign({}, s.on, { [s.sel + label]: !has(s.sel, label) }) }) })),
+edit: (e) => this.setState({ rules: Object.assign({}, s.rules, { [s.sel]: e.target.value }) })
+};
+}
+}
+</script>
+</body>
+</html>

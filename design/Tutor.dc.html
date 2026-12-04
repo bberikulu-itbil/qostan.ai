@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Оқушы репетиторы</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#1F4FD1}a:hover{color:#163A9C}</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:100vh;background:#F4F6FA;color:#13203A;font-family:Inter,sans-serif">
+<div style="flex:1 0 248px;max-width:100%;display:flex;flex-direction:column;background:#F7F8FC;border-right:1px solid #E5E9F2"><dc-import name="Nav" who="student" active="Tutor" hint-size="100%,900px"></dc-import></div>
+<main style="flex:999 1 560px;min-width:0;padding:32px;display:flex;flex-direction:column;gap:16px">
+<header style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center"><div><h1 style="margin:0;font:700 26px Montserrat,sans-serif">Репетитор</h1><p style="margin:6px 0 0;color:#4A5876">Информатика · 7-сынып · Циклдер</p></div><span style="padding:8px 14px;border-radius:999px;background:#E0F2EE;color:#0B6B5C;font-size:13px;font-weight:600">Үйрену режимі: дайын жауап берілмейді</span></header>
+<div style="display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.55">
+<div style="align-self:flex-end;max-width:520px;padding:14px 16px;border-radius:16px;background:#1F4FD1;color:#FFFFFF">1-ден 10-ға дейінгі сандардың қосындысын табатын кодты жазып бер.</div>
+<div style="align-self:flex-start;max-width:560px;padding:14px 16px;border-radius:16px;background:#FFFFFF;border:1px solid #DCE2EE">Бірге жазайық. Алдымен ойлан: қосындыны сақтау үшін қандай айнымалы керек, оның бастапқы мәні нешеге тең?</div>
+<div style="align-self:flex-end;max-width:520px;padding:14px 16px;border-radius:16px;background:#1F4FD1;color:#FFFFFF">s = 0</div>
+<div style="align-self:flex-start;max-width:560px;padding:14px 16px;border-radius:16px;background:#FFFFFF;border:1px solid #DCE2EE">Дұрыс. Енді 1-ден 10-ға дейін жүретін цикл жаз. <code>range</code> соңғы санды қамти ма?</div>
+<sc-if value="{{ hint }}" hint-placeholder-val="{{ false }}"><div style="align-self:flex-start;max-width:560px;padding:14px 16px;border-radius:16px;background:#FFF2DB;color:#6B3A00">Кеңес: <code>range(1, 4)</code> 1, 2, 3 сандарын береді. 10-ды қамту үшін не өзгертесің?</div></sc-if>
+</div>
+<div style="flex:1;min-height:40px"></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<button type="button" onClick="{{ showHint }}" style="display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #0B6B5C;background:#FFFFFF;color:#0B6B5C;font:600 13px Inter,sans-serif"><dc-import name="Icon" kind="bulb" hint-size="18px,18px"></dc-import>Кеңес бер</button>
+<button type="button" style="display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #8793AD;background:#FFFFFF;font:600 13px Inter,sans-serif"><dc-import name="Icon" kind="help" hint-size="18px,18px"></dc-import>Қарапайым тілмен түсіндір</button>
+<button type="button" style="display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #8793AD;background:#FFFFFF;font:600 13px Inter,sans-serif"><dc-import name="Icon" kind="user" hint-size="18px,18px"></dc-import>Мұғалімнен көмек сұрау</button>
+</div>
+<form style="display:flex;flex-wrap:wrap;gap:10px"><label for="msg" style="width:100%;font-size:13px;font-weight:600">Жауабың</label><textarea id="msg" rows="2" style="flex:1 1 280px;padding:12px;border:1px solid #8793AD;border-radius:10px;font:inherit"></textarea><button type="button" style="display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border:0;border-radius:10px;background:#1F4FD1;color:#FFFFFF;font:600 15px Inter,sans-serif"><dc-import name="Icon" kind="send" hint-size="18px,18px"></dc-import>Жіберу</button></form>
+<p style="margin:0;font-size:12px;color:#4A5876">ЖИ қателесуі мүмкін. Жеке деректеріңді жазба.</p>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return { hint: !!(this.state && this.state.hint), showHint: () => this.setState({ hint: true }) }; }
+}
+</script>
+</body>
+</html>

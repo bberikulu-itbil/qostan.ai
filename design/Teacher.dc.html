@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Мұғалім көмекшісі</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#1F4FD1}a:hover{color:#163A9C}</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:100vh;background:#F4F6FA;color:#13203A;font-family:Inter,sans-serif">
+<div style="flex:1 0 248px;max-width:100%;display:flex;flex-direction:column;background:#F7F8FC;border-right:1px solid #E5E9F2"><dc-import name="Nav" who="teacher" active="Teacher" hint-size="100%,900px"></dc-import></div>
+<main style="flex:999 1 560px;min-width:0;padding:32px;display:flex;flex-direction:column;gap:20px">
+<header><h1 style="margin:0;font:700 26px Montserrat,sans-serif">Мұғалім көмекшісі</h1><p style="margin:6px 0 0;color:#4A5876">Деректерді толтырыңыз, жобаны тексеріп, өңдеңіз</p></header>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<form style="flex:1 1 280px;box-sizing:border-box;padding:20px;background:#FFFFFF;border:1px solid #DCE2EE;border-radius:16px;display:flex;flex-direction:column;gap:14px;font-size:13px;font-weight:600">
+<label style="display:flex;flex-direction:column;gap:6px">Пән<select style="min-height:44px;border:1px solid #8793AD;border-radius:10px;padding:0 10px;font:inherit"><option>Информатика</option><option>Математика</option><option>Физика</option></select></label>
+<label style="display:flex;flex-direction:column;gap:6px">Сынып<select style="min-height:44px;border:1px solid #8793AD;border-radius:10px;padding:0 10px;font:inherit"><option>7B</option><option>8A</option><option>9C</option></select></label>
+<label style="display:flex;flex-direction:column;gap:6px">Тақырып<input value="Сызықтық алгоритм" style="min-height:44px;border:1px solid #8793AD;border-radius:10px;padding:0 12px;font:inherit"></label>
+<label style="display:flex;flex-direction:column;gap:6px">Оқу мақсаты<textarea rows="3" placeholder="Бағдарламадан көшіріңіз" style="border:1px solid #8793AD;border-radius:10px;padding:10px 12px;font:inherit"></textarea></label>
+<label style="display:flex;align-items:center;gap:10px;min-height:44px"><input type="checkbox" checked> Мектеп білім қорын қолдану</label>
+<button type="button" style="display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:0;border-radius:10px;background:#1F4FD1;color:#FFFFFF;font:600 15px Inter,sans-serif"><dc-import name="Icon" kind="skills" hint-size="18px,18px"></dc-import>Жоба жасау</button>
+</form>
+<section style="flex:2 1 420px;min-width:0;box-sizing:border-box;padding:20px;background:#FFFFFF;border:1px solid #DCE2EE;border-radius:16px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3"><button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #1F4FD1;background:{{ t.bg }};color:{{ t.fg }};font:600 13px Inter,sans-serif">{{ t.label }}</button></sc-for>
+</div>
+<sc-if value="{{ isPlan }}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:1.6">
+<h2 style="margin:0;font:700 18px Montserrat,sans-serif">ҚМЖ: Сызықтық алгоритм</h2>
+<div><strong>Басы · 5 мин.</strong> «Шай демдеу» қадамдарын ретімен орналастыру.</div>
+<div><strong>Ортасы · 30 мин.</strong> Блок-схема, жұптық жұмыс, Python-да екі есеп.</div>
+<div><strong>Соңы · 10 мин.</strong> Шығу билеті: алгоритмнен бір қатені табу.</div>
+<div><strong>Саралау.</strong> Қиынырақ деңгей: тіктөртбұрыш ауданы мен периметрі.</div></div></sc-if>
+<sc-if value="{{ isTasks }}" hint-placeholder-val="{{ false }}"><ol style="margin:0;padding-left:20px;font-size:14px;line-height:2"><li>Екі санның қосындысын табатын блок-схема сызыңыз.</li><li>Шаршы қабырғасы бойынша ауданын есептейтін код жазыңыз.</li><li>Берілген кодтағы қадамдар ретін түзетіңіз.</li></ol></sc-if>
+<sc-if value="{{ isRubric }}" hint-placeholder-val="{{ false }}"><ul style="margin:0;padding-left:20px;font-size:14px;line-height:2"><li>Блок-схема белгілерін дұрыс қолданады — 2 балл</li><li>Енгізу, өңдеу, шығаруды ажыратады — 3 балл</li><li>Код қатесіз орындалады — 3 балл</li></ul></sc-if>
+<div style="padding:12px 14px;border-radius:10px;background:#FFF2DB;color:#6B3A00;font-size:13px">Бұл ЖИ жасаған жоба. Сабаққа дейін мұғалім тексереді.</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<button type="button" style="display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:#14592D;color:#FFFFFF;font:600 14px Inter,sans-serif"><dc-import name="Icon" kind="check" hint-size="18px,18px"></dc-import>Бекіту</button>
+<button type="button" style="display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid #8793AD;border-radius:10px;background:#FFFFFF;font:600 14px Inter,sans-serif"><dc-import name="Icon" kind="edit" hint-size="18px,18px"></dc-import>Өңдеу</button>
+<button type="button" style="display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid #8793AD;border-radius:10px;background:#FFFFFF;font:600 14px Inter,sans-serif"><dc-import name="Icon" kind="download" hint-size="18px,18px"></dc-import>Word / PDF жүктеу</button>
+</div>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+const cur = (this.state && this.state.tab) || 'plan';
+const tabs = [['plan','Сабақ жоспары'],['tasks','Тапсырмалар'],['rubric','Дескриптор']].map(([id, label]) => ({ label, on: id === cur, bg: id === cur ? '#1F4FD1' : '#FFFFFF', fg: id === cur ? '#FFFFFF' : '#1F4FD1', pick: () => this.setState({ tab: id }) }));
+return { tabs, isPlan: cur === 'plan', isTasks: cur === 'tasks', isRubric: cur === 'rubric' };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Телефон: чат және дауыс</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#1F4FD1}a:hover{color:#163A9C}button{cursor:pointer}</style>
+</helmet>
+<div style="width:390px;height:844px;display:flex;flex-direction:column;background:#F4F6FA;color:#13203A;font-family:Inter,sans-serif">
+<sc-if value="{{ isChat }}" hint-placeholder-val="{{ true }}">
+<header style="display:flex;align-items:center;justify-content:space-between;padding:12px;background:#FFFFFF;border-bottom:1px solid #E5E9F2">
+<button type="button" onClick="{{ openHistory }}" aria-label="Чаттар тарихы" style="display:flex;align-items:center;justify-content:center;width:64px;height:44px;border:0;background:transparent;color:#13203A"><dc-import name="Icon" kind="menu" size="22" hint-size="22px,22px"></dc-import></button>
+<h1 style="margin:0;font:700 16px Montserrat,sans-serif">Чат · qwen3.5:9b</h1>
+<button type="button" onClick="{{ clear }}" aria-label="Жаңа чат" style="display:flex;align-items:center;justify-content:center;width:64px;height:44px;border:0;background:transparent;color:#13203A"><dc-import name="Icon" kind="plus" size="22" hint-size="22px,22px"></dc-import></button>
+</header>
+<main style="flex:1;min-height:0;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.55">
+<sc-for list="{{ messages }}" as="m" hint-placeholder-count="2"><div style="align-self:{{ m.side }};max-width:300px;padding:12px 14px;border-radius:16px;background:{{ m.bg }};color:{{ m.fg }}">{{ m.text }}</div></sc-for>
+<sc-if value="{{ blank }}" hint-placeholder-val="{{ false }}"><h2 style="margin:auto;font:700 22px Montserrat,sans-serif">Немен көмектесейін?</h2></sc-if>
+</main>
+<div style="display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px 20px;background:#FFFFFF;border-top:1px solid #DCE2EE">
+<input aria-label="Хабарлама" placeholder="Хабарлама жазыңыз" value="{{ draft }}" onChange="{{ type }}" style="flex:1 1 100%;box-sizing:border-box;min-height:48px;padding:0 14px;border:1px solid #8793AD;border-radius:14px;font:inherit">
+<label style="display:flex;align-items:center;gap:7px;min-height:44px;padding:0 12px;border:1px solid #8793AD;border-radius:999px;font-size:13px;font-weight:600"><dc-import name="Icon" kind="image" size="16" hint-size="16px,16px"></dc-import>Фото / файл<input type="file" accept="image/*,.pdf,.docx" style="position:absolute;opacity:0;width:1px;height:1px"></label>
+<button type="button" onClick="{{ openVoice }}" style="display:flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border:1px solid #8793AD;border-radius:999px;background:#FFFFFF;color:#13203A;font:600 13px Inter,sans-serif"><dc-import name="Icon" kind="mic" size="16" hint-size="16px,16px"></dc-import>Дауыс</button>
+<div style="flex:1"></div>
+<button type="button" onClick="{{ send }}" aria-label="Жіберу" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:50%;background:#1F4FD1;color:#FFFFFF"><dc-import name="Icon" kind="send" size="20" hint-size="20px,20px"></dc-import></button>
+</div>
+</sc-if>
+<sc-if value="{{ isHistory }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;padding:16px;display:flex;flex-direction:column;gap:8px;background:#0F1E3D;color:#FFFFFF;font-size:15px">
+<button type="button" onClick="{{ back }}" style="display:flex;align-items:center;gap:7px;align-self:flex-start;min-height:44px;padding:0 12px;border:1px solid #5C6F99;border-radius:10px;background:transparent;color:#FFFFFF;font:600 13px Inter,sans-serif"><dc-import name="Icon" kind="back" size="16" hint-size="16px,16px"></dc-import>Чатқа қайту</button>
+<input aria-label="Чаттардан іздеу" placeholder="Чаттардан іздеу" style="min-height:48px;padding:0 12px;border:1px solid #5C6F99;border-radius:10px;background:#0F1E3D;color:#FFFFFF;font:inherit">
+<sc-for list="{{ history }}" as="h" hint-placeholder-count="4"><button type="button" onClick="{{ back }}" style="min-height:48px;border:0;border-bottom:1px solid #33456B;background:transparent;color:#FFFFFF;font:15px Inter,sans-serif;text-align:left">{{ h }}</button></sc-for>
+<div style="flex:1"></div>
+<a href="Mobile.dc.html" style="display:flex;align-items:center;min-height:48px;color:#FFFFFF">Репетитор</a>
+<a href="Olymp.dc.html" style="display:flex;align-items:center;min-height:48px;color:#FFFFFF">Олимпиада</a>
+</div>
+</sc-if>
+<sc-if value="{{ isVoice }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:#0F1E3D;color:#FFFFFF;text-align:center">
+<div style="width:180px;height:180px;border-radius:50%;background:#1F4FD1;border:12px solid {{ ring }}"></div>
+<p style="margin:0;font:700 20px Montserrat,sans-serif">{{ voiceText }}</p>
+<p style="margin:0;font-size:13px;color:#C9D4EA">Сөз мәтін болып чатта сақталады</p>
+<div style="display:flex;gap:12px"><button type="button" onClick="{{ mute }}" aria-pressed="{{ muted }}" style="display:flex;align-items:center;gap:8px;min-height:52px;padding:0 20px;border:1px solid #5C6F99;border-radius:999px;background:transparent;color:#FFFFFF;font:600 14px Inter,sans-serif"><dc-import name="Icon" kind="mic" hint-size="18px,18px"></dc-import>{{ muteLabel }}</button><button type="button" onClick="{{ back }}" style="display:flex;align-items:center;gap:8px;min-height:52px;padding:0 20px;border:0;border-radius:999px;background:#FFFFFF;color:#0F1E3D;font:600 14px Inter,sans-serif"><dc-import name="Icon" kind="close" hint-size="18px,18px"></dc-import>Аяқтау</button></div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = Object.assign({ view: 'chat', draft: '', muted: false, list: ['Фотосинтезді қарапайым түсіндірші', 'Өсімдік жарық энергиясын пайдаланып, су мен көмірқышқыл газынан қорек жасайды. Мысалмен көрсетейін бе?'] }, this.state || {});
+const set = (o) => this.setState(o);
+return {
+isChat: s.view === 'chat', isHistory: s.view === 'history', isVoice: s.view === 'voice',
+messages: s.list.map((text, i) => ({ text, side: i % 2 ? 'flex-start' : 'flex-end', bg: i % 2 ? '#FFFFFF' : '#1F4FD1', fg: i % 2 ? '#13203A' : '#FFFFFF' })),
+blank: s.list.length === 0, draft: s.draft, type: (e) => set({ draft: e.target.value }),
+send: () => { if (s.draft.trim()) set({ list: s.list.concat(s.draft.trim(), 'Прототип: бұл жерде модельдің жауабы шығады.'), draft: '' }); },
+clear: () => set({ list: [], draft: '' }),
+openHistory: () => set({ view: 'history' }), openVoice: () => set({ view: 'voice', muted: false }), back: () => set({ view: 'chat' }),
+history: ['Фотосинтез', 'Python: циклдер', 'Физикадан есеп', 'Ағылшынша эссе'],
+muted: s.muted, mute: () => set({ muted: !s.muted }),
+muteLabel: s.muted ? 'Микрофонды қосу' : 'Микрофонды өшіру',
+voiceText: s.muted ? 'Микрофон өшірулі' : 'Тыңдап тұрмын…',
+ring: s.muted ? '#33456B' : '#FFB547'
+};
+}
+}
+</script>
+</body>
+</html>

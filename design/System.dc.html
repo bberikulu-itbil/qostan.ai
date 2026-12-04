@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Күйлер, рөлдер, архитектура</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#1F4FD1}a:hover{color:#163A9C}</style>
+</helmet>
+<main style="min-height:100vh;box-sizing:border-box;padding:40px;background:#F4F6FA;color:#13203A;font-family:Inter,sans-serif;display:flex;flex-direction:column;gap:28px">
+<h1 style="margin:0;font:700 28px Montserrat,sans-serif">Дизайн ережелері</h1>
+<section style="display:flex;flex-wrap:wrap;gap:12px">
+<div style="width:150px;padding:48px 14px 14px;border-radius:14px;background:#0F1E3D;color:#FFFFFF;font-size:13px">Түнгі көк<br>#0F1E3D</div>
+<div style="width:150px;padding:48px 14px 14px;border-radius:14px;background:#1F4FD1;color:#FFFFFF;font-size:13px">Негізгі<br>#1F4FD1</div>
+<div style="width:150px;padding:48px 14px 14px;border-radius:14px;background:#FFB547;font-size:13px">Акцент<br>#FFB547</div>
+<div style="width:150px;padding:48px 14px 14px;border-radius:14px;background:#0B6B5C;color:#FFFFFF;font-size:13px">Репетитор<br>#0B6B5C</div>
+<div style="width:150px;padding:48px 14px 14px;border-radius:14px;background:#9A4A05;color:#FFFFFF;font-size:13px">Олимпиада<br>#9A4A05</div>
+<div style="width:150px;padding:48px 14px 14px;border-radius:14px;background:#6B2FA8;color:#FFFFFF;font-size:13px">Жетекші<br>#6B2FA8</div>
+</section>
+<p style="margin:0;font-size:14px">Тақырып: Montserrat 700 · Мәтін: Inter 400–600 · Батырма биіктігі кемі 44px · Бұрыш 10–16px</p>
+<h2 style="margin:0;font:700 20px Montserrat,sans-serif">Экран күйлері</h2>
+<section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;font-size:14px;line-height:1.55">
+<div style="padding:20px;background:#FFFFFF;border:1px dashed #8793AD;border-radius:14px"><strong>Бос</strong><p>Әзірге чат жоқ. Шаблон таңдаңыз немесе сұрақ жазыңыз.</p></div>
+<div style="padding:20px;background:#FFFFFF;border:1px solid #DCE2EE;border-radius:14px"><strong>Күту</strong><p>Жауап жазылып жатыр… Бұл бірнеше минут алуы мүмкін.</p><button type="button" style="min-height:44px;padding:0 16px;border:1px solid #8793AD;border-radius:10px;background:#FFFFFF">Тоқтату</button></div>
+<div style="padding:20px;background:#FDECEC;border-radius:14px;color:#8A1C1C"><strong>Қате</strong><p>Сервер жауап бермеді. Мәтініңіз сақталды.</p><button type="button" style="min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#8A1C1C;color:#FFFFFF">Қайталау</button></div>
+<div style="padding:20px;background:#FFF2DB;border-radius:14px;color:#6B3A00"><strong>Кезек</strong><p>Сервер бос емес. Сіздің кезегіңіз: [нөмір].</p></div>
+</section>
+<h2 style="margin:0;font:700 20px Montserrat,sans-serif">Рөлдер мен құқықтар</h2>
+<div style="overflow-x:auto;background:#FFFFFF;border:1px solid #DCE2EE;border-radius:14px"><table style="width:100%;min-width:560px;border-collapse:collapse;font-size:14px;text-align:left"><thead><tr><th style="padding:12px">Мүмкіндік</th><th style="padding:12px">Оқушы</th><th style="padding:12px">Мұғалім</th><th style="padding:12px">Әкімші</th></tr></thead><tbody>
+<tr style="border-top:1px solid #E6EAF3"><td style="padding:12px">Репетитор, олимпиада</td><td style="padding:12px">Иә</td><td style="padding:12px">Иә</td><td style="padding:12px">Иә</td></tr>
+<tr style="border-top:1px solid #E6EAF3"><td style="padding:12px">Мұғалім, жетекші агенттері</td><td style="padding:12px">Жоқ</td><td style="padding:12px">Иә</td><td style="padding:12px">Иә</td></tr>
+<tr style="border-top:1px solid #E6EAF3"><td style="padding:12px">Агент құру, аккаунт ашу</td><td style="padding:12px">Жоқ</td><td style="padding:12px">Жоқ</td><td style="padding:12px">Иә</td></tr></tbody></table></div>
+<h2 style="margin:0;font:700 20px Montserrat,sans-serif">Архитектура</h2>
+<section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;font-size:14px;line-height:1.55">
+<div style="padding:18px;background:#FFFFFF;border:2px solid #1F4FD1;border-radius:14px"><strong>1. Браузер</strong><p>Веб және телефон интерфейсі</p></div>
+<div style="padding:18px;background:#FFFFFF;border:2px solid #1F4FD1;border-radius:14px"><strong>2. Qostan.ai сервері</strong><p>Кіру, рөлдер, агент нұсқаулықтары, тарих, кезек</p></div>
+<div style="padding:18px;background:#FFFFFF;border:2px solid #1F4FD1;border-radius:14px"><strong>3. Дерекқор</strong><p>Аккаунттар, чаттар, білім қоры</p></div>
+<div style="padding:18px;background:#FFFFFF;border:2px solid #1F4FD1;border-radius:14px"><strong>4. Ollama :11434</strong><p>Тек сервердің өзіне ашық болуы тиіс</p></div>
+</section>
+<h2 style="margin:0;font:700 20px Montserrat,sans-serif">Іске асыру кезеңдері</h2>
+<ol style="margin:0;padding-left:20px;font-size:14px;line-height:2"><li>Кіру, рөлдер, қарапайым чат</li><li>Мұғалім көмекшісі және шаблондар</li><li>Репетитор және оның қауіпсіздік тексерістері</li><li>Олимпиада (оқшауланған код тестілеуші) және сынып жетекшісі</li><li>Әкімші панелі, білім қоры, телефон нұсқасы</li></ol>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1280}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

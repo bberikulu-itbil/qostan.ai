@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Олимпиада жаттықтырушы</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#1F4FD1}a:hover{color:#163A9C}</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:100vh;background:#F4F6FA;color:#13203A;font-family:Inter,sans-serif">
+<div style="flex:1 0 248px;max-width:100%;display:flex;flex-direction:column;background:#F7F8FC;border-right:1px solid #E5E9F2"><dc-import name="Nav" who="student" active="Olymp" hint-size="100%,900px"></dc-import></div>
+<main style="flex:999 1 560px;min-width:0;padding:32px;display:flex;flex-direction:column;gap:20px">
+<header><h1 style="margin:0;font:700 26px Montserrat,sans-serif">Олимпиада жаттықтырушы</h1><p style="margin:6px 0 0;color:#4A5876">Тақырып бойынша есеп шеш, кодыңды талдат</p></header>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><span style="padding:8px 14px;border-radius:999px;background:#9A4A05;color:#FFFFFF;font-size:13px;font-weight:600">Префикстік қосынды</span><span style="padding:8px 14px;border-radius:999px;border:1px solid #8793AD;font-size:13px">Сұрыптау</span><span style="padding:8px 14px;border-radius:999px;border:1px solid #8793AD;font-size:13px">Бинарлық іздеу</span><span style="padding:8px 14px;border-radius:999px;border:1px solid #8793AD;font-size:13px">Графтар</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:20px">
+<section style="flex:1 1 300px;min-width:0;box-sizing:border-box;padding:20px;background:#FFFFFF;border:1px solid #DCE2EE;border-radius:16px;font-size:14px;line-height:1.65">
+<h2 style="margin:0 0 10px;font:700 18px Montserrat,sans-serif">Аралық қосындысы</h2>
+<p>n саннан тұратын массив пен q сұрау берілген. Әр сұрауда l мен r аралығындағы сандардың қосындысын табыңыз.</p>
+<p><strong>Шектеу:</strong> n, q ≤ 200 000</p>
+<p><strong>Мысал:</strong> массив 2 4 1 3, сұрау 2 4 → 8</p>
+<div style="display:flex;gap:10px;align-items:center;padding:12px;border-radius:10px;background:#FFF2DB;color:#6B3A00"><dc-import name="Icon" kind="bulb" hint-size="18px,18px"></dc-import>1-кеңес: әр сұрауда қайта қоссаң, неше амал болады?</div>
+</section>
+<section style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:12px">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Кодың (Python / C++)<textarea rows="11" spellcheck="false" style="padding:16px;border:0;border-radius:14px;background:#0F1E3D;color:#E6ECFA;font:13px/1.7 ui-monospace,monospace">n, q = map(int, input().split())
+a = list(map(int, input().split()))
+for _ in range(q):
+    l, r = map(int, input().split())
+    print(sum(a[l-1:r]))</textarea></label>
+<button type="button" onClick="{{ check }}" style="display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:0;border-radius:10px;background:#9A4A05;color:#FFFFFF;font:600 15px Inter,sans-serif"><dc-import name="Icon" kind="play" hint-size="18px,18px"></dc-import>Талдау</button>
+<sc-if value="{{ done }}" hint-placeholder-val="{{ true }}"><div style="padding:16px;border-radius:14px;background:#FFFFFF;border:1px solid #DCE2EE;font-size:14px;line-height:1.6"><strong>Талдау</strong><br>Мысалда дұрыс жұмыс істейді. Бірақ күрделілігі O(n·q), үлкен тестте уақыттан асады.<br>Ойлан: алдын ала нені бір рет есептеп қоюға болады?</div></sc-if>
+<p style="margin:0;font-size:12px;color:#4A5876">Нақты тексеру үшін кодты бөлек оқшауланған тестілеуші орындауы керек. ЖИ бағасы үкім емес.</p>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return { done: !!(this.state && this.state.done), check: () => this.setState({ done: true }) }; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Qostan.ai кейіпкерлері</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div aria-hidden="true" style="position:relative;flex:none;width:{{ s }}px;height:{{ s }}px;filter:drop-shadow(0 8px 10px rgba(19,32,58,0.22))">
+<div style="position:absolute;left:9%;top:9%;width:82%;height:82%;border-radius:{{ m.radius }};clip-path:{{ m.clip }};background:{{ m.fill }}"></div>
+<svg viewBox="0 0 100 100" style="position:absolute;left:0;top:0;width:100%;height:100%"><path d="{{ m.accent }}" fill="{{ m.accentFill }}"></path><path d="{{ m.dots }}" fill="#10213F"></path><path d="{{ m.lines }}" fill="none" stroke="#10213F" stroke-width="3.5" stroke-linecap="round"></path></svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"kind":{"editor":"enum","options":["teacher","tutor","olymp","class"],"default":"teacher"},"size":{"editor":null},"$preview":{"width":200,"height":200}}'>
+class Component extends DCLogic {
+renderVals() {
+const eyes = 'M33 46a4 6 0 1 0 8 0a4 6 0 1 0-8 0M59 46a4 6 0 1 0 8 0a4 6 0 1 0-8 0';
+const all = {
+teacher: { radius: '32%', clip: 'none', fill: 'radial-gradient(circle at 35% 28%,#D8E6FF,#7DA6FF 55%,#3563DB)', accent: 'M0 0', accentFill: 'none', dots: 'M34 46a3 3 0 1 0 6 0a3 3 0 1 0-6 0M60 46a3 3 0 1 0 6 0a3 3 0 1 0-6 0', lines: 'M28 46a9 9 0 1 0 18 0a9 9 0 1 0-18 0M54 46a9 9 0 1 0 18 0a9 9 0 1 0-18 0M46 45q4-3 8 0M40 63q10 8 20 0' },
+tutor: { radius: '50% 50% 46% 46% / 60% 60% 40% 40%', clip: 'none', fill: 'radial-gradient(circle at 35% 28%,#E0F8EE,#6ED6B0 55%,#23957A)', accent: 'M50 12q0-13 19-11q-3 14-19 11', accentFill: '#2E8B50', dots: eyes, lines: 'M40 63q10 9 20 0' },
+olymp: { radius: '0', clip: 'polygon(50% 0,94% 24%,94% 76%,50% 100%,6% 76%,6% 24%)', fill: 'radial-gradient(circle at 35% 28%,#FFF0D4,#FFC266 55%,#E08A1E)', accent: 'M25 27L75 27L80 33L20 33Z', accentFill: '#B93C0C', dots: eyes, lines: 'M40 65q10 6 20 0' },
+class: { radius: '50% 50% 14% 50%', clip: 'none', fill: 'radial-gradient(circle at 35% 28%,#F0E4FF,#B58BEE 55%,#7B44BE)', accent: 'M0 0', accentFill: 'none', dots: 'M0 0', lines: 'M31 47q6-8 12 0M57 47q6-8 12 0M38 61q12 11 24 0' }
+};
+return { s: this.props.size ?? 160, m: all[this.props.kind] || all.teacher };
+}
+}
+</script>
+</body>
+</html>

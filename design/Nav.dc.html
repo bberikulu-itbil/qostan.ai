@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Qostan.ai мәзірі</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#1F4FD1}a:hover{color:#163A9C}</style>
+</helmet>
+<nav aria-label="Негізгі мәзір" style="box-sizing:border-box;width:100%;height:100%;min-height:100%;padding:16px 12px;background:#F7F8FC;color:#13203A;font-family:Inter,sans-serif;display:flex;flex-direction:column;gap:2px;font-size:14px">
+<div style="display:flex;gap:10px;align-items:center;padding:0 4px 14px"><div aria-hidden="true" style="width:34px;height:34px;border-radius:11px;background:#1F4FD1;display:flex;align-items:center;justify-content:center"><div style="width:12px;height:12px;border-radius:50%;border:4px solid #FFFFFF;border-right-color:#FFB547"></div></div><div><div style="font:700 17px Montserrat,sans-serif">qostan.ai</div><div style="font-size:11px;color:#4A5876">мектеп ЖИ көмекшісі</div></div></div>
+<a href="Chat.dc.html" style="display:flex;justify-content:space-between;align-items:center;min-height:46px;padding:0 12px;border:1px solid #D5DCEB;border-radius:12px;background:#FFFFFF;color:#13203A;font-weight:600;text-decoration:none"><span style="display:flex;align-items:center;gap:8px"><dc-import name="Icon" kind="plus" hint-size="18px,18px"></dc-import>Жаңа чат</span><span style="font-size:11px;color:#4A5876">Ctrl ⇧ O</span></a>
+<div style="padding:14px 12px 4px;font-size:11px;font-weight:600;color:#4A5876">МӘЗІР</div>
+<sc-for list="{{ items }}" as="item" hint-placeholder-count="6">
+<a href="{{ item.href }}" style="display:flex;gap:10px;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;text-decoration:none;font-weight:500;color:{{ item.fg }};background:{{ item.bg }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="{{ item.icon }}"></path></svg>{{ item.label }}</a>
+</sc-for>
+<div style="padding:14px 12px 4px;font-size:11px;font-weight:600;color:#4A5876">АГЕНТТЕРІМ</div>
+<sc-for list="{{ agents }}" as="a" hint-placeholder-count="3">
+<a href="{{ a.href }}" style="display:flex;gap:10px;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;text-decoration:none;color:{{ a.fg }};background:{{ a.bg }}"><span aria-hidden="true" style="width:10px;height:10px;border-radius:4px;background:{{ a.dot }}"></span>{{ a.label }}</a>
+</sc-for>
+<div style="flex:1;min-height:20px"></div>
+<div style="padding:12px;border-radius:12px;background:#E8EEFD;font-size:12px;line-height:1.5"><strong>Жергілікті сервер</strong><br>Дерек мектеп ішінде өңделеді</div>
+<div style="display:flex;gap:10px;align-items:center;padding-top:10px"><div aria-hidden="true" style="width:36px;height:36px;border-radius:10px;background:#1F4FD1;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:600">{{ user.initial }}</div><div style="flex:1;line-height:1.3"><div style="font-weight:600;font-size:13px">{{ user.name }}</div><div style="font-size:11px;color:#4A5876">{{ user.role }}</div></div><a href="Login.dc.html" aria-label="Шығу" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;color:#13203A"><dc-import name="Icon" kind="logout" size="20" hint-size="20px,20px"></dc-import></a></div>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"who":{"editor":"enum","options":["teacher","student","admin"],"default":"teacher"},"active":{"editor":null},"$preview":{"width":248,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+const icons = { Main: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z', Chat: 'M4 5h16v11H9l-5 4z', Agents: 'M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z', Skills: 'M13 2L5 14h6l-1 8 9-13h-6z', Projects: 'M3 6h7l2 2h9v11H3z', Settings: 'M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M8 15v4', Admin: 'M5 4h14v16H5zM9 9h6M9 14h6' };
+const menus = {
+teacher: [['Басты бет','Main'],['Чат','Chat'],['Агенттер','Agents'],['Дағдылар','Skills'],['Жобалар','Projects'],['Баптаулар','Settings']],
+student: [['Чат','Chat'],['Жобалар','Projects'],['Баптаулар','Settings']],
+admin: [['Басқару','Admin'],['Агенттер','Agents'],['Дағдылар','Skills'],['Чат','Chat']]
+};
+const mine = {
+teacher: [['Мұғалім көмекшісі','Teacher','#3563DB'],['Сынып жетекшісі','ClassTutor','#7B44BE'],['Олимпиада','Olymp','#E08A1E']],
+student: [['Репетитор','Tutor','#23957A'],['Олимпиада','Olymp','#E08A1E']],
+admin: [['Мұғалім көмекшісі','Teacher','#3563DB'],['Репетитор','Tutor','#23957A']]
+};
+const users = { teacher: { initial: 'М', name: 'Мұғалім А', role: 'мұғалім' }, student: { initial: 'О', name: 'Оқушы А', role: 'оқушы' }, admin: { initial: 'Ә', name: 'Әкімші', role: 'басқарушы' } };
+const who = menus[this.props.who] ? this.props.who : 'teacher';
+const active = this.props.active ?? 'Main';
+const look = (f) => ({ href: f + '.dc.html', bg: f === active ? '#E0E9FD' : 'transparent', fg: f === active ? '#163A9C' : '#13203A' });
+return {
+items: menus[who].map(([label, f]) => Object.assign({ label, icon: icons[f] }, look(f))),
+agents: mine[who].map(([label, f, dot]) => Object.assign({ label, dot }, look(f))),
+user: users[who]
+};
+}
+}
+</script>
+</body>
+</html>

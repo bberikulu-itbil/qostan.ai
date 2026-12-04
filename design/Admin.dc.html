@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Әкімші панелі</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#1F4FD1}a:hover{color:#163A9C}</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:100vh;background:#F4F6FA;color:#13203A;font-family:Inter,sans-serif">
+<div style="flex:1 0 248px;max-width:100%;display:flex;flex-direction:column;background:#F7F8FC;border-right:1px solid #E5E9F2"><dc-import name="Nav" who="admin" active="Admin" hint-size="100%,1040px"></dc-import></div>
+<main style="flex:999 1 560px;min-width:0;padding:32px;display:flex;flex-direction:column;gap:20px">
+<h1 style="margin:0;font:700 26px Montserrat,sans-serif">Басқару</h1>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
+<div style="padding:16px;background:#FFFFFF;border:1px solid #DCE2EE;border-radius:14px;font-size:13px"><dc-import name="Icon" kind="server" size="22" hint-size="22px,22px"></dc-import><br>Ollama<br><strong style="font-size:18px;color:#14592D">● Қосулы</strong></div>
+<div style="padding:16px;background:#FFFFFF;border:1px solid #DCE2EE;border-radius:14px;font-size:13px"><dc-import name="Icon" kind="agents" size="22" hint-size="22px,22px"></dc-import><br>Модель<br><strong style="font-size:18px">qwen3.5:9b</strong></div>
+<div style="padding:16px;background:#FFFFFF;border:1px solid #DCE2EE;border-radius:14px;font-size:13px"><dc-import name="Icon" kind="sliders" size="22" hint-size="22px,22px"></dc-import><br>GPU / CPU үлесі<br><strong style="font-size:18px">[ollama ps]</strong></div>
+<div style="padding:16px;background:#FFFFFF;border:1px solid #DCE2EE;border-radius:14px;font-size:13px"><dc-import name="Icon" kind="clock" size="22" hint-size="22px,22px"></dc-import><br>Кезектегі сұрау<br><strong style="font-size:18px">[саны]</strong></div>
+</div>
+<section style="padding:20px;background:#FFFFFF;border:1px solid #DCE2EE;border-radius:16px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center"><h2 style="display:flex;gap:10px;align-items:center;margin:0;font:700 17px Montserrat,sans-serif"><dc-import name="Icon" kind="user" size="20" hint-size="20px,20px"></dc-import>Қолданушылар</h2><button type="button" style="display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#1F4FD1;color:#FFFFFF;font:600 13px Inter,sans-serif"><dc-import name="Icon" kind="plus" hint-size="18px,18px"></dc-import>Аккаунт қосу</button></div>
+<div style="overflow-x:auto"><table style="width:100%;min-width:520px;border-collapse:collapse;font-size:14px;text-align:left"><thead><tr style="color:#4A5876"><th style="padding:8px">Аты</th><th style="padding:8px">Рөл</th><th style="padding:8px">Сынып</th><th style="padding:8px">Күйі</th></tr></thead><tbody><tr style="border-top:1px solid #E6EAF3"><td style="padding:10px 8px">Мұғалім А</td><td style="padding:8px">Мұғалім</td><td style="padding:8px">7B</td><td style="padding:8px;color:#14592D">Белсенді</td></tr><tr style="border-top:1px solid #E6EAF3"><td style="padding:10px 8px">Оқушы Б</td><td style="padding:8px">Оқушы</td><td style="padding:8px">8A</td><td style="padding:8px;color:#14592D">Белсенді</td></tr><tr style="border-top:1px solid #E6EAF3"><td style="padding:10px 8px">Оқушы В</td><td style="padding:8px">Оқушы</td><td style="padding:8px">9C</td><td style="padding:8px;color:#6B3A00">Күтуде</td></tr></tbody></table></div>
+</section>
+<div style="display:flex;flex-wrap:wrap;gap:20px">
+<form style="flex:2 1 380px;min-width:0;box-sizing:border-box;padding:20px;background:#FFFFFF;border:1px solid #DCE2EE;border-radius:16px;display:flex;flex-direction:column;gap:12px;font-size:13px;font-weight:600">
+<h2 style="display:flex;gap:10px;align-items:center;margin:0;font:700 17px Montserrat,sans-serif"><dc-import name="Icon" kind="agents" size="20" hint-size="20px,20px"></dc-import>Жаңа агент құру</h2>
+<label style="display:flex;flex-direction:column;gap:6px">Атауы<input placeholder="Мысалы: Ағылшын тілі серіктесі" style="min-height:44px;padding:0 12px;border:1px solid #8793AD;border-radius:10px;font:inherit"></label>
+<label style="display:flex;flex-direction:column;gap:6px">Нұсқаулық<textarea rows="3" placeholder="Агент не істейді, нені істемейді" style="padding:10px 12px;border:1px solid #8793AD;border-radius:10px;font:inherit"></textarea></label>
+<label style="display:flex;flex-direction:column;gap:6px">Кімге ашық<select style="min-height:44px;border:1px solid #8793AD;border-radius:10px;padding:0 10px;font:inherit"><option>Тек мұғалімдер</option><option>Оқушылар</option><option>Барлығы</option></select></label>
+<label style="display:flex;flex-direction:column;gap:6px">Білім қоры (PDF, DOCX)<input type="file" multiple style="min-height:44px;font:inherit"></label>
+<button type="button" style="display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:0;border-radius:10px;background:#1F4FD1;color:#FFFFFF;font:600 15px Inter,sans-serif"><dc-import name="Icon" kind="check" hint-size="18px,18px"></dc-import>Агентті сақтау</button>
+</form>
+<section style="flex:1 1 260px;box-sizing:border-box;padding:20px;background:#FFFFFF;border:1px solid #DCE2EE;border-radius:16px;font-size:14px">
+<h2 style="display:flex;gap:10px;align-items:center;margin:0 0 8px;font:700 17px Montserrat,sans-serif"><dc-import name="Icon" kind="shield" size="20" hint-size="20px,20px"></dc-import>Қауіпсіздік</h2>
+<label style="display:flex;gap:10px;align-items:center;min-height:48px"><input type="checkbox" checked>Тіркелуді әкімші растайды</label>
+<label style="display:flex;gap:10px;align-items:center;min-height:48px"><input type="checkbox" checked>Оқушыға дайын жауап бермеу</label>
+<label style="display:flex;gap:10px;align-items:center;min-height:48px"><input type="checkbox" checked>Жеке деректі ескерту</label>
+<label style="display:flex;gap:10px;align-items:center;min-height:48px"><input type="checkbox" checked>Әрекет журналын жүргізу</label>
+<label style="display:flex;gap:10px;align-items:center;min-height:48px"><input type="checkbox">Сыртқы желіден кіру</label>
+<button type="button" style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;min-height:44px;width:100%;border:1px solid #8793AD;border-radius:10px;background:#FFFFFF;font:600 13px Inter,sans-serif"><dc-import name="Icon" kind="download" hint-size="18px,18px"></dc-import>Резервтік көшірме жасау</button>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1040}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Дағдылар</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#1F4FD1}a:hover{color:#163A9C}button{cursor:pointer}</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:100vh;background:#F6F8FC;color:#13203A;font-family:Inter,sans-serif">
+<div style="flex:1 0 248px;max-width:100%;display:flex;flex-direction:column;background:#F7F8FC;border-right:1px solid #E5E9F2"><dc-import name="Nav" who="teacher" active="Skills" hint-size="100%,1040px"></dc-import></div>
+<main style="flex:999 1 560px;min-width:0;padding:28px;display:flex;flex-direction:column;gap:18px">
+<header style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center">
+<div><h1 style="margin:0;font:700 28px Montserrat,sans-serif">Дағдылар</h1><p style="margin:6px 0 0;color:#4A5876">Дағды — агентке берілетін дайын нұсқаулық. Бір рет жазасыз, бірнеше агент қолданады.</p></div>
+<button type="button" onClick="{{ add }}" style="display:flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border:0;border-radius:999px;background:#0C1322;color:#FFFFFF;font:600 14px Inter,sans-serif"><dc-import name="Icon" kind="plus" hint-size="18px,18px"></dc-import>Жаңа дағды</button>
+</header>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5"><button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="min-height:44px;padding:0 16px;border:1px solid #8793AD;border-radius:999px;background:{{ t.bg }};color:{{ t.fg }};font:600 13px Inter,sans-serif">{{ t.label }}</button></sc-for></div>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+<section style="flex:999 1 480px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px">
+<sc-for list="{{ cards }}" as="k" hint-placeholder-count="8"><article style="padding:14px;border:2px solid {{ k.border }};border-radius:16px;background:#FFFFFF;display:flex;flex-direction:column;gap:8px">
+<button type="button" onClick="{{ k.pick }}" style="display:flex;gap:12px;align-items:center;min-height:62px;padding:0;border:0;background:transparent;color:#13203A;text-align:left;font:12px/1.45 Inter,sans-serif"><span style="display:flex;flex:none;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:#E8EEFD;color:#1F4FD1"><dc-import name="Icon" kind="{{ k.icon }}" size="22" hint-size="22px,22px"></dc-import></span><span><strong style="display:block;font-size:14px;padding-bottom:4px">{{ k.name }}</strong><span style="color:#4A5876">{{ k.about }}</span></span></button>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div aria-label="{{ k.usedBy }}" style="display:flex;min-height:30px"><sc-for list="{{ k.agents }}" as="g" hint-placeholder-count="1"><dc-import name="Mascot" kind="{{ g.kind }}" size="30" hint-size="30px,30px"></dc-import></sc-for></div><label style="display:flex;gap:8px;align-items:center;min-height:44px;font-size:12px;font-weight:600"><input type="checkbox" checked="{{ k.enabled }}" onChange="{{ k.toggle }}" style="width:20px;height:20px">Қосулы</label></div>
+</article></sc-for>
+</section>
+<section aria-label="Дағдыны өңдеу" style="flex:1 1 300px;box-sizing:border-box;padding:18px;border:1px solid #DCE2EE;border-radius:18px;background:#FFFFFF;display:flex;flex-direction:column;gap:12px;font-size:13px;font-weight:600">
+<label style="display:flex;flex-direction:column;gap:6px">Атауы<input value="{{ sel.name }}" onChange="{{ editName }}" style="min-height:44px;padding:0 12px;border:1px solid #8793AD;border-radius:10px;font:400 14px Inter,sans-serif"></label>
+<label style="display:flex;flex-direction:column;gap:6px">Нұсқау<textarea rows="7" value="{{ sel.rule }}" onChange="{{ editRule }}" style="padding:12px;border:1px solid #8793AD;border-radius:10px;font:400 14px/1.5 Inter,sans-serif"></textarea></label>
+<label style="display:flex;flex-direction:column;gap:6px">Қажет мәлімет<input placeholder="Мысалы: сынып, тақырып" style="min-height:44px;padding:0 12px;border:1px solid #8793AD;border-radius:10px;font:400 14px Inter,sans-serif"></label>
+<label style="display:flex;flex-direction:column;gap:6px">Нәтиже түрі<select style="min-height:44px;border:1px solid #8793AD;border-radius:10px;font:400 14px Inter,sans-serif"><option>Мәтін</option><option>Кесте</option><option>Құжат</option><option>Тест</option></select></label>
+<label style="display:flex;flex-direction:column;gap:6px">Кім пайдаланады<select style="min-height:44px;border:1px solid #8793AD;border-radius:10px;font:400 14px Inter,sans-serif"><option>Тек мен</option><option>Мұғалімдер</option><option>Мұғалімдер мен оқушылар</option></select></label>
+<a href="Chat.dc.html" style="display:flex;justify-content:center;align-items:center;gap:8px;min-height:46px;border-radius:999px;background:#1F4FD1;color:#FFFFFF;text-decoration:none"><dc-import name="Icon" kind="play" size="16" hint-size="16px,16px"></dc-import>Чатта сынап көру</a>
+<p style="margin:0;font-weight:400;color:#4A5876">Оқушыға ашылатын дағдыны алдымен әкімші бекітеді.</p>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1040}}'>
+class Component extends DCLogic {
+renderVals() {
+const base = [
+['ҚМЖ құрастыру', 'Сабақ', 'Сабақ жоспарының жобасы', ['teacher'], 'Сынып пен тақырыпты сұра. Мақсат, кезең, бағалау критерийі бар жоспар жаса.'],
+['Тест жасау', 'Бағалау', 'Сұрақ, нұсқа, жауап кілті', ['teacher'], 'Әр сұраққа 4 нұсқа бер. Жауап кілтін бөлек жаз.'],
+['Дескриптор жазу', 'Бағалау', 'Тапсырмаға бағалау критерийі', ['teacher'], 'Әр дескрипторға бір тексерілетін әрекет жаз.'],
+['Қадамдап түсіндіру', 'Сабақ', 'Сұрақ арқылы бағыттайды', ['tutor'], 'Дайын жауап берме. Бір қадамнан соң оқушыдан сұра.'],
+['Кодты тексеру', 'Код', 'Қатенің орнын көрсетеді', ['tutor', 'olymp'], 'Қате жолды көрсет, түзетуді оқушыға қалдыр.'],
+['Есеп таңдау', 'Код', 'Деңгейге сай олимпиада есебі', ['olymp'], 'Деңгейді сұра. Есепті мысалымен бер.'],
+['Ата-анаға хат', 'Сынып', 'Сыпайы хат жобасы', ['class'], 'Қысқа, сыпайы жаз. Жеке деректі қоспа.'],
+['Іс-шара жоспары', 'Сынып', 'Тәрбие сағатының сценарийі', ['class'], 'Мақсат, уақыт бөлінісі, жауапты адамдар.']
+];
+const s = Object.assign({ tab: 'Барлығы', sel: 0, off: {}, names: {}, rules: {}, extra: 0 }, this.state || {});
+const all = base.concat(Array.from({ length: s.extra }, () => ['Жаңа дағды', 'Сабақ', 'Нұсқауын жазыңыз', [], '']));
+const name = (i) => s.names[i] ?? all[i][0];
+const icons = ['doc', 'check', 'list', 'steps', 'code', 'target', 'mail', 'calendar'];
+const cards = all.map(([, cat, about, agents], i) => ({ i, cat, about, icon: icons[i] || 'skills',name: name(i), usedBy: 'Қолданатын агент саны: ' + agents.length, agents: agents.map((kind) => ({ kind })), enabled: !s.off[i], border: i === s.sel ? '#1F4FD1' : '#E5E9F2', pick: () => this.setState({ sel: i }), toggle: () => this.setState({ off: Object.assign({}, s.off, { [i]: !s.off[i] }) }) })).filter((k) => s.tab === 'Барлығы' || k.cat === s.tab);
+return {
+cards,
+tabs: ['Барлығы', 'Сабақ', 'Бағалау', 'Код', 'Сынып'].map((label) => ({ label, on: s.tab === label, bg: s.tab === label ? '#0C1322' : '#FFFFFF', fg: s.tab === label ? '#FFFFFF' : '#13203A', pick: () => this.setState({ tab: label }) })),
+sel: { name: name(s.sel), rule: s.rules[s.sel] ?? all[s.sel][4] },
+editName: (e) => this.setState({ names: Object.assign({}, s.names, { [s.sel]: e.target.value }) }),
+editRule: (e) => this.setState({ rules: Object.assign({}, s.rules, { [s.sel]: e.target.value }) }),
+add: () => this.setState({ extra: s.extra + 1, sel: all.length, tab: 'Барлығы' })
+};
+}
+}
+</script>
+</body>
+</html>

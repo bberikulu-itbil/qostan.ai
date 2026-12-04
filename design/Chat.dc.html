@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Qostan.ai чаты</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#1F4FD1}a:hover{color:#163A9C}button{cursor:pointer}</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:100vh;background:{{ c.bg }};color:{{ c.ink }};font-family:Inter,sans-serif">
+<aside style="flex:1 0 272px;box-sizing:border-box;padding:16px;background:{{ c.side }};color:{{ c.ink }};border-right:1px solid {{ c.line }};display:flex;flex-direction:column;gap:6px;font-size:14px">
+<a href="Main.dc.html" style="font:700 18px Montserrat,sans-serif;padding:4px 8px 12px;color:{{ c.ink }};text-decoration:none">qostan.ai</a>
+<button type="button" onClick="{{ newChat }}" style="min-height:46px;border:1px solid #8793AD;border-radius:12px;background:{{ c.card }};color:{{ c.ink }};font:600 14px Inter,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px"><dc-import name="Icon" kind="plus" hint-size="18px,18px"></dc-import>Жаңа чат</button>
+<input aria-label="Чаттардан іздеу" placeholder="Чаттардан іздеу" value="{{ query }}" onChange="{{ search }}" style="min-height:44px;padding:0 12px;border:1px solid #8793AD;border-radius:10px;background:{{ c.card }};color:{{ c.ink }};font:inherit">
+<a href="Agents.dc.html" style="display:flex;align-items:center;gap:10px;min-height:44px;padding:0 8px;color:{{ c.ink }};text-decoration:none"><dc-import name="Icon" kind="agents" hint-size="18px,18px"></dc-import>Агенттер</a>
+<a href="Skills.dc.html" style="display:flex;align-items:center;gap:10px;min-height:44px;padding:0 8px;color:{{ c.ink }};text-decoration:none"><dc-import name="Icon" kind="skills" hint-size="18px,18px"></dc-import>Дағдылар</a>
+<a href="Projects.dc.html" style="display:flex;align-items:center;gap:10px;min-height:44px;padding:0 8px;color:{{ c.ink }};text-decoration:none"><dc-import name="Icon" kind="folder" hint-size="18px,18px"></dc-import>Жобалар мен кітапхана</a>
+<div style="padding:12px 8px 4px;font-size:12px;color:{{ c.muted }}">Соңғы чаттар</div>
+<sc-for list="{{ chats }}" as="ch" hint-placeholder-count="5"><button type="button" onClick="{{ ch.open }}" style="min-height:44px;padding:0 8px;border:0;border-radius:8px;background:{{ ch.bg }};color:{{ c.ink }};font:14px Inter,sans-serif;text-align:left">{{ ch.title }}</button></sc-for>
+<div style="flex:1;min-height:16px"></div>
+<a href="Settings.dc.html" style="display:flex;align-items:center;gap:10px;min-height:48px;padding:0 12px;border:1px solid {{ c.line }};border-radius:10px;color:{{ c.ink }};text-decoration:none"><dc-import name="Icon" kind="sliders" hint-size="18px,18px"></dc-import>Баптаулар мен жад</a>
+</aside>
+<main style="flex:999 1 480px;min-width:0;box-sizing:border-box;padding:16px 24px;display:flex;flex-direction:column;gap:16px">
+<header style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
+<label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600">Режим<select style="min-height:44px;padding:0 10px;border:1px solid #8793AD;border-radius:10px;background:{{ c.card }};color:{{ c.ink }};font:inherit"><option>Жылдам · qwen3.5:9b</option><option>Ойланып жауап беру</option><option>Жеңіл · qwen3.5:4b</option></select></label>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<button type="button" onClick="{{ toggleTemp }}" aria-pressed="{{ temp }}" style="display:flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border:1px solid #8793AD;border-radius:10px;background:{{ c.card }};color:{{ c.ink }};font:600 13px Inter,sans-serif"><dc-import name="Icon" kind="clock" size="16" hint-size="16px,16px"></dc-import>{{ tempLabel }}</button>
+<button type="button" onClick="{{ toggleDark }}" aria-label="{{ themeLabel }}" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #8793AD;border-radius:10px;background:{{ c.card }};color:{{ c.ink }}"><dc-import name="Icon" kind="moon" hint-size="18px,18px"></dc-import></button>
+<button type="button" style="display:flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border:1px solid #8793AD;border-radius:10px;background:{{ c.card }};color:{{ c.ink }};font:600 13px Inter,sans-serif"><dc-import name="Icon" kind="share" size="16" hint-size="16px,16px"></dc-import>Бөлісу</button>
+<button type="button" onClick="{{ toggleCanvas }}" aria-pressed="{{ canvas }}" style="display:flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border:0;border-radius:10px;background:#1F4FD1;color:#FFFFFF;font:600 13px Inter,sans-serif"><dc-import name="Icon" kind="panel" size="16" hint-size="16px,16px"></dc-import>Кенеп</button>
+</div>
+</header>
+<sc-if value="{{ temp }}" hint-placeholder-val="{{ false }}"><div style="padding:10px 14px;border-radius:10px;background:#FFF2DB;color:#6B3A00;font-size:13px">Уақытша чат: тарихқа да, жадқа да сақталмайды.</div></sc-if>
+<sc-if value="{{ isNew }}" hint-placeholder-val="{{ false }}"><div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px;text-align:center">
+<h1 style="margin:0;font:700 30px Montserrat,sans-serif">Немен көмектесейін?</h1>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><sc-for list="{{ ideas }}" as="i" hint-placeholder-count="4"><button type="button" onClick="{{ i.use }}" style="min-height:52px;padding:0 16px;border:1px solid {{ c.line }};border-radius:14px;background:{{ c.card }};color:{{ c.ink }};font:14px Inter,sans-serif">{{ i.text }}</button></sc-for></div>
+</div></sc-if>
+<sc-if value="{{ isChat }}" hint-placeholder-val="{{ true }}"><div style="flex:1;width:100%;max-width:760px;align-self:center;display:flex;flex-direction:column;gap:16px;font-size:15px;line-height:1.6">
+<h1 style="margin:0;font:700 18px Montserrat,sans-serif">{{ title }}</h1>
+<div style="align-self:flex-end;max-width:85%;padding:12px 16px;border-radius:18px;background:#1F4FD1;color:#FFFFFF"><div style="font-size:12px;padding-bottom:6px">Тіркелген: сабақ.pdf</div>Python-да тізімнің ең үлкен элементін қалай табамын?</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div>Ең қысқа жолы — <code>max()</code> функциясы. Қолмен іздеуді үйрену үшін цикл жазуға болады:</div>
+<div style="border-radius:12px;overflow:hidden;background:#0B1530;color:#E6ECFA"><div style="display:flex;justify-content:space-between;align-items:center;padding:0 8px 0 14px;font-size:12px;border-bottom:1px solid #2A3A60">python<button type="button" style="display:flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border:0;background:transparent;color:#E6ECFA;font:600 12px Inter,sans-serif"><dc-import name="Icon" kind="copy" size="15" hint-size="15px,15px"></dc-import>Кодты көшіру</button></div><pre style="margin:0;padding:14px;overflow-x:auto;font:13px/1.7 ui-monospace,monospace">a = [4, 9, 2]
+best = a[0]
+for x in a:
+    if x &gt; best:
+        best = x
+print(best)  # 9</pre></div>
+<div style="display:flex;flex-wrap:wrap;gap:4px;font-size:13px"><sc-for list="{{ actions }}" as="act" hint-placeholder-count="7"><button type="button" aria-label="{{ act.label }}" title="{{ act.label }}" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:8px;background:transparent;color:{{ c.muted }}"><dc-import name="Icon" kind="{{ act.icon }}" hint-size="18px,18px"></dc-import></button></sc-for></div>
+</div>
+<sc-for list="{{ sent }}" as="m" hint-placeholder-count="0"><div style="align-self:flex-end;max-width:85%;padding:12px 16px;border-radius:18px;background:#1F4FD1;color:#FFFFFF">{{ m.text }}</div><div style="color:{{ c.muted }}">Прототип: бұл жерде модельдің жауабы әріптеп шығады.</div></sc-for>
+</div></sc-if>
+<div style="width:100%;max-width:760px;align-self:center;box-sizing:border-box;padding:10px;border:1px solid {{ c.line }};border-radius:20px;background:{{ c.card }};display:flex;flex-direction:column;gap:8px">
+<textarea aria-label="Хабарлама" rows="2" placeholder="Хабарлама жазыңыз. @ агент шақыру, / команда" value="{{ draft }}" onChange="{{ type }}" style="border:0;resize:none;background:transparent;color:{{ c.ink }};padding:6px 8px;font:15px Inter,sans-serif"></textarea>
+<sc-if value="{{ tools }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ toolList }}" as="t" hint-placeholder-count="5"><button type="button" onClick="{{ t.toggle }}" aria-pressed="{{ t.on }}" style="display:flex;align-items:center;gap:7px;min-height:44px;padding:0 12px;border:1px solid #1F4FD1;border-radius:999px;background:{{ t.bg }};color:{{ t.fg }};font:600 12px Inter,sans-serif"><dc-import name="Icon" kind="{{ t.icon }}" size="16" hint-size="16px,16px"></dc-import>{{ t.label }}</button></sc-for></div></sc-if>
+<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+<label style="display:flex;align-items:center;gap:7px;min-height:44px;padding:0 12px;border:1px solid #8793AD;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer"><dc-import name="Icon" kind="clip" size="16" hint-size="16px,16px"></dc-import>Файл<input type="file" multiple style="position:absolute;opacity:0;width:1px;height:1px"></label>
+<button type="button" onClick="{{ toggleTools }}" aria-expanded="{{ tools }}" style="display:flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border:1px solid #8793AD;border-radius:999px;background:transparent;color:{{ c.ink }};font:600 13px Inter,sans-serif"><dc-import name="Icon" kind="sliders" size="16" hint-size="16px,16px"></dc-import>Құралдар</button>
+<div style="flex:1"></div>
+<button type="button" aria-label="Диктовка" title="Диктовка" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;background:transparent;color:{{ c.ink }}"><dc-import name="Icon" kind="mic" size="20" hint-size="20px,20px"></dc-import></button>
+<a href="MobileChat.dc.html" aria-label="Дауыспен сөйлесу" title="Дауыспен сөйлесу" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;color:{{ c.link }}"><dc-import name="Icon" kind="wave" size="20" hint-size="20px,20px"></dc-import></a>
+<button type="button" onClick="{{ send }}" aria-label="Жіберу" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:50%;background:#1F4FD1;color:#FFFFFF"><dc-import name="Icon" kind="send" size="20" hint-size="20px,20px"></dc-import></button>
+</div>
+</div>
+<p style="margin:0;text-align:center;font-size:12px;color:{{ c.muted }}">Qostan.ai қателесуі мүмкін. Маңызды ақпаратты тексеріңіз.</p>
+</main>
+<sc-if value="{{ canvas }}" hint-placeholder-val="{{ true }}"><section aria-label="Кенеп" style="flex:1 1 380px;min-width:0;box-sizing:border-box;padding:16px;border-left:1px solid {{ c.line }};background:{{ c.card }};display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="margin:0;font:700 16px Montserrat,sans-serif">max_element.py · 2-нұсқа</h2><button type="button" onClick="{{ toggleCanvas }}" aria-label="Кенепті жабу" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;background:transparent;color:{{ c.ink }}"><dc-import name="Icon" kind="close" size="20" hint-size="20px,20px"></dc-import></button></div>
+<textarea aria-label="Кенептегі код" rows="14" spellcheck="false" style="padding:14px;border:0;border-radius:12px;background:#0B1530;color:#E6ECFA;font:13px/1.7 ui-monospace,monospace">def find_max(a):
+    best = a[0]
+    for x in a:
+        if x &gt; best:
+            best = x
+    return best
+
+print(find_max([4, 9, 2]))</textarea>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" style="display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:#14592D;color:#FFFFFF;font:600 13px Inter,sans-serif"><dc-import name="Icon" kind="play" size="15" hint-size="15px,15px"></dc-import>Іске қосу</button><button type="button" style="display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid #8793AD;border-radius:10px;background:transparent;color:{{ c.ink }};font:600 13px Inter,sans-serif"><dc-import name="Icon" kind="help" size="15" hint-size="15px,15px"></dc-import>Түсіндір</button><button type="button" style="display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid #8793AD;border-radius:10px;background:transparent;color:{{ c.ink }};font:600 13px Inter,sans-serif"><dc-import name="Icon" kind="clock" size="15" hint-size="15px,15px"></dc-import>Нұсқалар</button><button type="button" style="display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid #8793AD;border-radius:10px;background:transparent;color:{{ c.ink }};font:600 13px Inter,sans-serif"><dc-import name="Icon" kind="download" size="15" hint-size="15px,15px"></dc-import>Жүктеу</button></div>
+<div style="padding:12px;border:1px solid {{ c.line }};border-radius:10px;font:13px ui-monospace,monospace">Нәтиже: 9</div>
+</section></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = Object.assign({ view: 'chat', canvas: true, temp: false, dark: false, tools: false, draft: '', query: '', sent: [], on: {}, cur: 0 }, this.state || {});
+const set = (o) => this.setState(o);
+const c = s.dark ? { bg: '#0E1424', card: '#172038', ink: '#EEF2FC', muted: '#B3BFDA', line: '#34426A', link: '#9DB6FF', side: '#121A2E', pick: '#263A66' } : { bg: '#FFFFFF', card: '#FFFFFF', ink: '#13203A', muted: '#4A5876', line: '#DCE2EE', link: '#1F4FD1', side: '#F7F8FC', pick: '#E0E9FD' };
+const titles = ['Python: ең үлкен элемент', '7B тақырыптық тест', 'Жиналысқа шақыру', 'Графтарды түсіндіру', 'Ағылшынша эссе'];
+const chats = titles.map((title, i) => ({ title, i })).filter((x) => x.title.toLowerCase().includes(s.query.toLowerCase())).map((x) => ({ title: x.title, bg: s.view === 'chat' && s.cur === x.i ? c.pick : 'transparent', open: () => set({ view: 'chat', cur: x.i, sent: [] }) }));
+const toolList = [['Интернеттен іздеу', 'globe'], ['Терең зерттеу', 'search'], ['Сурет жасау', 'image'], ['Код орындау', 'code'], ['Мектеп білім қоры', 'db']].map(([label, icon]) => ({ label, icon,on: !!s.on[label], bg: s.on[label] ? '#1F4FD1' : 'transparent', fg: s.on[label] ? '#FFFFFF' : c.link, toggle: () => set({ on: Object.assign({}, s.on, { [label]: !s.on[label] }) }) }));
+return {
+c, chats, toolList, query: s.query, draft: s.draft, sent: s.sent, canvas: s.canvas, temp: s.temp, tools: s.tools,
+isNew: s.view === 'new', isChat: s.view === 'chat', title: titles[s.cur],
+tempLabel: s.temp ? 'Уақытша: қосулы' : 'Уақытша чат', themeLabel: s.dark ? 'Жарық тақырып' : 'Қараңғы тақырып',
+actions: [['Көшіру', 'copy'], ['Қайта жасау', 'retry'], ['Өңдеу', 'edit'], ['Тармақтау', 'branch'], ['Дауыстап оқу', 'speaker'], ['Ұнады', 'like'], ['Ұнамады', 'dislike']].map(([label, icon]) => ({ label, icon })),
+ideas: ['Тақырыпты қарапайым түсіндір', 'Кодымнан қате тап', 'Сабаққа ойын ойлап тап', 'Файлды қысқаша мазмұнда'].map((text) => ({ text, use: () => set({ draft: text }) })),
+search: (e) => set({ query: e.target.value }), type: (e) => set({ draft: e.target.value }),
+newChat: () => set({ view: 'new', canvas: false, sent: [], draft: '' }),
+send: () => { if (s.draft.trim()) set({ view: 'chat', sent: s.sent.concat({ text: s.draft.trim() }), draft: '' }); },
+toggleTemp: () => set({ temp: !s.temp }), toggleDark: () => set({ dark: !s.dark }),
+toggleCanvas: () => set({ canvas: !s.canvas }), toggleTools: () => set({ tools: !s.tools })
+};
+}
+}
+</script>
+</body>
+</html>
