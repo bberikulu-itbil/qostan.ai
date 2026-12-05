@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>qostan.ai</title>
+<link rel="icon" href="mascot.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="login" hidden>
+  <div class="card">
+    <section class="hero">
+      <div class="brand">qostan<span>.ai</span></div>
+      <div>
+        <h1>Сұра, ойлан, өзің шеш</h1>
+        <ul>
+          <li><i data-icon="server"></i>Негізгі модель мектеп серверінде; бұлт моделі бөлек белгіленеді.</li>
+          <li><i data-icon="shield"></i>Аккаунтты тек мектеп әкімшісі береді.</li>
+          <li><i data-icon="trash"></i>Чат тарихын кез келген уақытта өшіре аласың.</li>
+        </ul>
+        <div class="team">
+          <div><img src="mascot.svg" alt="" width="44" height="44"><img src="mascot-tutor.svg" alt="" width="44" height="44"><img src="mascot-olymp.svg" alt="" width="44" height="44"><img src="mascot-class.svg" alt="" width="44" height="44"></div>
+          <p><strong>4 мектеп агенті</strong><br>Сабаққа, олимпиадаға, сынып жұмысына</p>
+        </div>
+      </div>
+    </section>
+    <main class="signin">
+      <form id="login-form">
+        <img src="mascot-tutor.svg" alt="" width="64" height="64">
+        <h2>Qostan.ai-ға қош келдің</h2>
+        <label>Email<input id="email" type="email" autocomplete="username" required></label>
+        <label>Құпиясөз<input id="password" type="password" autocomplete="current-password" required></label>
+        <label class="check"><input id="keep" type="checkbox">Чат тарихын осы компьютерде сақтау (ортақ компьютерде белгілеме)</label>
+        <p id="login-error" class="error" role="alert"></p>
+        <button class="dark" type="submit">Кіру<i data-icon="next"></i></button>
+      </form>
+    </main>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <aside aria-label="Мәзір">
+    <div class="logo"><span class="mark" aria-hidden="true"></span><div><div class="brand">qostan<span>.ai</span></div><small>мектеп ЖИ көмекшісі</small></div><button id="close-menu" class="square plain" type="button" aria-label="Мәзірді жабу"><i data-icon="close"></i></button></div>
+    <button id="new-chat" type="button"><i data-icon="plus"></i>Жаңа чат</button>
+    <nav>
+      <button class="nav" type="button" data-view-link="home"><i data-icon="home"></i>Басты бет</button>
+      <button class="nav" type="button" data-view-link="agents"><i data-icon="agents"></i>Агенттер</button>
+      <button id="nav-settings" class="nav" type="button" data-view-link="settings" hidden><i data-icon="settings"></i>Баптаулар</button>
+    </nav>
+    <input id="search" type="search" aria-label="Чаттардан іздеу" placeholder="Чаттардан іздеу">
+    <h2 class="section">СОҢҒЫ ЧАТТАР</h2>
+    <ul id="chats"></ul>
+    <p class="server"><strong id="where-title"></strong><br><span id="where-text"></span></p>
+    <div class="user">
+      <span id="avatar" aria-hidden="true"></span>
+      <div><div id="user-name"></div><small id="user-role"></small></div>
+      <button id="theme" class="square plain" type="button" aria-label="Қараңғы тақырып" title="Қараңғы тақырып"><i data-icon="moon"></i></button>
+      <button id="logout" class="square plain" type="button" aria-label="Шығу" title="Шығу"><i data-icon="logout"></i></button>
+    </div>
+  </aside>
+  <div id="backdrop"></div>
+  <main>
+    <header>
+      <button id="menu" class="square" type="button" aria-label="Мәзірді ашу" aria-expanded="false"><i data-icon="menu"></i></button>
+      <h1 id="title">Басты бет</h1>
+      <label class="model">Модель<select id="model"></select></label>
+    </header>
+    <div id="scroll">
+      <section id="home">
+        <button class="pill" type="button" data-view-link="agents"><img src="mascot.svg" alt="" width="26" height="26">QOSTAN АГЕНТТЕРІ · 4</button>
+        <h2>Бүгін не<br><span>дайындаймыз?</span></h2>
+        <p class="flow"><span><i data-icon="list"></i>Жоспарлайды</span><b aria-hidden="true">→</b><span><i data-icon="edit"></i>Жобасын жазады</span><b aria-hidden="true">→</b><span><i data-icon="check"></i>Сіз тексересіз</span></p>
+      </section>
+      <section id="agents-view" hidden>
+        <p>Әр агенттің өз нұсқауы мен дағдылары бар. Open WebUI-де жасаған агенттер жоғарыдағы «Модель» тізімінде тұрады.</p>
+        <div id="agent-grid"></div>
+      </section>
+      <section id="settings-view" hidden>
+        <p>Бұл бет тек әкімшіге көрінеді. Өлшеу мен сынақ жоғарыдағы «Модель» тізімінде таңдалған модельмен жүреді. Сынақ кезінде бетті жаппа.</p>
+        <p id="test-error" class="error" role="alert"></p>
+        <article class="panel" aria-labelledby="gpu-title">
+          <h2 id="gpu-title">Модель қайда жұмыс істеп тұр: GPU / CPU</h2>
+          <div class="row"><button id="gpu-check" class="primary" type="button">Тексеру</button></div>
+          <p id="gpu-result" role="status"></p>
+        </article>
+        <article class="panel" aria-labelledby="bench-title">
+          <h2 id="bench-title">Жылдамдықты өлшеу</h2>
+          <p>Бір тұрақты сұрақ жіберіледі. Бірінші өлшеуге модельдің жүктелу уақыты кіреді, сондықтан екі рет өлше.</p>
+          <div class="row"><select id="bench-think" aria-label="Өлшеудегі ойлану режимі"></select><button id="bench-run" class="primary" type="button">Өлшеу</button></div>
+          <div id="bench-results"></div>
+        </article>
+        <article class="panel" aria-labelledby="quiz-title">
+          <h2 id="quiz-title">30 сұрақтық сынақ</h2>
+          <p>Сұрақтар бірінен соң бірі жіберіледі (temperature 0 [жауаптың кездейсоқтығы өшірулі]). Әр жауапты кілтпен салыстырып, өзің бағала. Баяу модельде сынақ бір сағаттан асуы мүмкін.</p>
+          <div class="row"><select id="quiz-think" aria-label="Сынақтағы ойлану режимі"></select><button id="quiz-run" class="primary" type="button">Сынақты бастау</button></div>
+          <p id="quiz-progress" role="status"></p>
+          <div id="quiz-runs"></div>
+          <div id="quiz-detail"></div>
+        </article>
+        <div id="test-bar">
+          <div id="test-live"></div>
+          <button id="test-stop" class="dark" type="button" hidden>Сынақты тоқтату</button>
+        </div>
+      </section>
+      <div id="messages" hidden></div>
+      <div id="dock">
+        <p id="chat-error" class="error" role="alert"></p>
+        <form id="composer">
+          <textarea id="prompt" rows="3" aria-label="Хабарлама"></textarea>
+          <div id="skills" role="group" aria-label="Дағдылар" hidden></div>
+          <div class="tools">
+            <button id="skill-toggle" class="soft" type="button" aria-expanded="false"><i data-icon="skills"></i><span>Дағдылар · <b id="skill-count">0</b></span></button>
+            <select id="agent" aria-label="Агент"></select>
+            <select id="think" aria-label="Ойлану режимі" hidden></select>
+            <button id="send" class="primary square round" type="submit" aria-label="Жіберу" title="Жіберу"><i data-icon="send"></i></button>
+            <button id="stop" class="dark square round" type="button" aria-label="Тоқтату" title="Тоқтату" hidden><i data-icon="stop"></i></button>
+          </div>
+        </form>
+        <p id="note" class="note" role="status"></p>
+      </div>
+      <div id="ideas"></div>
+    </div>
+    <p id="status" class="sr-only" role="status"></p>
+  </main>
+</div>
+<script src="data.js"></script>
+<script src="metrics.js"></script>
+<script src="questions.js"></script>
+<script src="md.js"></script>
+<script src="app.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
